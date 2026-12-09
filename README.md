@@ -19,6 +19,11 @@ Python 3.10 or newer. No other packages.
     python cold_start.py --start 0.001 --q 0 0.5 1
     python cold_start.py --help
 
+## Download
+
+- [Download cold-start-toy.exe](https://github.com/polarvapourer/Cold-Start-Toy/releases/download/v1.0.0/cold-start-toy.exe)
+- [Latest release](https://github.com/polarvapourer/Cold-Start-Toy/releases/latest)
+
 ## Test
 
     python -m unittest -v
