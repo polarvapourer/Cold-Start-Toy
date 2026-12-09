@@ -6,7 +6,7 @@
 import math
 import unittest
 
-from cold_start import logit, sigmoid, steps_to_escape
+from cold_start import logit, sigmoid, steps_to_escape, wait_before_closing
 
 
 class ColdStartTests(unittest.TestCase):
@@ -33,6 +33,10 @@ class ColdStartTests(unittest.TestCase):
     # A starting point already above the target needs no steps.
     def test_already_there(self):
         self.assertEqual(steps_to_escape(0, p_start=0.6), 0)
+
+    # Run with python (not the .exe), the program must not stop and wait for Enter.
+    def test_no_pause_outside_the_exe(self):
+        self.assertIsNone(wait_before_closing())
 
 
 if __name__ == "__main__":

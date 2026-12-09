@@ -12,6 +12,7 @@ starting value to 0.5.
 """
 import argparse
 import math
+import sys
 
 
 # Turn a probability (0 to 1) into a score on an open-ended scale.
@@ -75,6 +76,22 @@ def read_settings():
             parser.error(f"every --q value must be between 0 and 1, you gave {q}")
     return settings
 
+# When running as the .exe, wait for Enter so a double-clicked window stays
+# open long enough to read. Started with python, or with no keyboard attached
+# (for example when output goes to a file), it closes straight away.
+def wait_before_closing():
+    running_as_exe = getattr(sys, "frozen", False)
+    has_keyboard = sys.stdin is not None and sys.stdin.isatty()
+    if running_as_exe and has_keyboard:
+        # Windows sometimes reports a keyboard when there is none; if nothing
+        # can be read, just close instead of crashing.
+        try:
+            input("\nPress Enter to close...")
+        except EOFError:
+            pass
+
+
+
 
 # Run the experiment for each q and print one line per result.
 def main():
@@ -93,3 +110,4 @@ def main():
 # Only run main() when this file is started directly, not when a test imports it.
 if __name__ == "__main__":
     main()
+    wait_before_closing()
