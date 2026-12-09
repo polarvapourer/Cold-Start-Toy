@@ -1,0 +1,17 @@
+# Secrets and local settings
+.env
+
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editor folders
+.idea/
+.vscode/
+
+# Build output, logs and generated data
+out/
+target/
+*.log
