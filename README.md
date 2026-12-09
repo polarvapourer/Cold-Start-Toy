@@ -26,6 +26,6 @@ Python 3.10 or newer. No other packages.
 ## Refrences
 Lin, C.-C. and Ie, E. (2026). How fast should a model commit to supervision? Training reasoning models on the tsallis loss continuum. arXiv. Available at: [How fast should a model commit to supervision? Training reasoning models on the tsallis loss continuum Paper](https://arxiv.org/abs/2604.25907v3) .
 
-## Licence
+## License
 
-MIT, see LICENSE.
+[MIT License](https://github.com/polarvapourer/Cold-Start-Toy?tab=MIT-1-ov-file#)
